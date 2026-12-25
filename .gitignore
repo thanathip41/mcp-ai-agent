@@ -1,0 +1,6 @@
+tmp
+.env
+package-lock.json
+sqlite.db
+storage
+node_modules

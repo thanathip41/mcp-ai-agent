@@ -1,0 +1,279 @@
+# ABC Technology – Employee Handbook & Company Policies
+
+**Company Name:** ABC Technology  
+**Document Type:** Employee Handbook  
+**Policy Status:** Sample  
+**Effective Date:** [Effective Date]  
+**Last Updated:** [Last Updated]
+
+---
+
+## 1. Company Overview
+
+ABC Technology is a technology-focused company specializing in software development, digital solutions, and modern infrastructure technologies.
+
+The company emphasizes software quality, collaboration, continuous learning, and operational efficiency. Employees are expected to maintain professional standards, communicate effectively, and contribute to the company's overall objectives.
+
+ABC Technology promotes a collaborative working environment where employees can share knowledge, improve technical skills, and participate in delivering reliable software solutions.
+
+## 2. Standard Working Hours
+
+ABC Technology follows a standard five-day working schedule.
+
+**Working Schedule:**
+- Working Days: Monday to Friday
+- Start Time: 09:00
+- End Time: 18:00
+- Working Days Per Week: 5 days
+
+Employees are expected to arrive on time and fulfill their assigned responsibilities during working hours.
+
+### 2.1 Attendance
+
+Employees must follow the company's attendance procedures and comply with their assigned working schedules.
+
+Employees who expect to arrive late, leave early, or become unavailable during working hours should notify their direct manager as soon as possible.
+
+### 2.2 Break Periods
+
+Employees should coordinate their break periods with their team to ensure that business operations and team collaboration are not disrupted.
+
+The specific duration and scheduling of breaks are not defined in this sample policy.
+
+### 2.3 Overtime
+
+If additional working hours are required due to project deadlines, production incidents, or urgent business requirements, employees should coordinate with their managers.
+
+Overtime approval and compensation must follow the company's official regulations and applicable labor laws.
+
+## 3. Annual Leave Policy
+
+ABC Technology provides employees with annual leave to support work-life balance and personal well-being.
+
+### 3.1 Annual Leave Entitlement
+
+Employees receive **10 days of annual leave per year**.
+
+Annual leave is intended for personal activities, vacations, family commitments, and other circumstances requiring time away from work.
+
+### 3.2 Leave Request Procedure
+
+Employees must submit annual leave requests through the company's designated HR system or approved internal process.
+
+The standard procedure is:
+
+1. Check the available annual leave balance.
+2. Select the requested leave dates.
+3. Submit the leave request to the direct manager.
+4. Wait for the manager's approval.
+5. Confirm the approved leave schedule before taking leave.
+
+Employees should submit requests in advance whenever possible.
+
+### 3.3 Leave Approval
+
+Annual leave requests must be approved by the employee's direct manager.
+
+Managers may consider:
+- Project deadlines.
+- Team availability.
+- Workload distribution.
+- Business continuity.
+- Previously approved leave requests.
+
+Submitting a request does not automatically mean that the leave has been approved.
+
+### 3.4 Leave Cancellation
+
+Employees who wish to cancel or change approved annual leave should inform their manager and follow the company's leave modification procedure.
+
+### 3.5 Unused Annual Leave
+
+The rules regarding annual leave carry-forward, expiration, and payment for unused leave are not specified in this document.
+
+Employees should contact HR for clarification.
+
+## 4. Remote Work Policy
+
+ABC Technology supports flexible working arrangements to improve productivity, employee satisfaction, and work-life balance.
+
+### 4.1 Remote Work Entitlement
+
+Employees may work remotely for up to **2 days per week**.
+
+The remaining working days are expected to be performed at the company's designated workplace unless otherwise authorized.
+
+### 4.2 Remote Work Scheduling
+
+Employees should coordinate their remote working schedule with their direct manager and team members.
+
+Remote working arrangements should consider:
+- Team meetings.
+- Project requirements.
+- Customer meetings.
+- Collaboration activities.
+- Operational support responsibilities.
+
+### 4.3 Remote Work Responsibilities
+
+Employees working remotely are expected to:
+- Remain reachable during normal working hours.
+- Attend scheduled meetings.
+- Maintain productivity and complete assigned tasks.
+- Protect confidential company information.
+- Use secure internet connections.
+- Follow company IT security requirements.
+- Communicate progress and potential blockers to their team.
+
+### 4.4 Remote Work Limitations
+
+Remote work is limited to a maximum of 2 days per week.
+
+Any arrangement exceeding this limit requires management approval.
+
+The specific rules regarding remote work locations, equipment allowances, and additional benefits are not defined in this document.
+
+## 5. Technology Stack and Development Environment
+
+ABC Technology uses modern software development technologies and infrastructure platforms.
+
+The company's primary technology stack includes:
+
+| Technology | Purpose |
+|---|---|
+| Node.js | Backend runtime environment |
+| TypeScript | Type-safe application development |
+| MySQL | Relational database management |
+| Docker | Application containerization |
+| Kubernetes | Container orchestration and deployment |
+
+### 5.1 Node.js
+
+Node.js is used as the primary backend runtime environment for developing server-side applications, APIs, and backend services.
+
+Development teams are expected to follow established coding standards and maintain application performance and reliability.
+
+### 5.2 TypeScript
+
+TypeScript is used to improve code quality, maintainability, and type safety.
+
+Developers should use appropriate type definitions, interfaces, and reusable components when designing application modules.
+
+### 5.3 MySQL
+
+MySQL is used as the company's relational database management system.
+
+Developers are expected to design efficient database schemas, write optimized SQL queries, and maintain data integrity.
+
+Database changes should follow appropriate review and deployment procedures.
+
+### 5.4 Docker
+
+Docker is used to package applications and their dependencies into containers.
+
+Development teams should maintain consistent container configurations across development, testing, and production environments.
+
+### 5.5 Kubernetes
+
+Kubernetes is used for container orchestration and application deployment.
+
+The platform supports application scaling, service management, and container lifecycle operations.
+
+Employees responsible for infrastructure should follow the company's deployment and operational procedures.
+
+## 6. Employee Responsibilities
+
+All employees at ABC Technology are expected to:
+- Follow company policies and internal regulations.
+- Maintain professional communication.
+- Complete assigned responsibilities on time.
+- Respect colleagues and maintain a collaborative environment.
+- Protect company assets and confidential information.
+- Follow applicable IT security requirements.
+- Participate in relevant meetings and company activities.
+- Continuously improve their professional knowledge and skills.
+
+## 7. Information Security and Confidentiality
+
+Employees must protect company information, customer data, source code, credentials, and internal documentation.
+
+Employees should:
+- Never share passwords or authentication credentials.
+- Use authorized company systems and services.
+- Avoid exposing confidential information through public platforms.
+- Follow secure software development practices.
+- Report suspected security incidents promptly.
+- Restrict access to sensitive information to authorized personnel.
+
+## 8. Performance and Professional Development
+
+ABC Technology encourages employees to continuously develop their technical and professional capabilities.
+
+Employees are encouraged to:
+- Learn new technologies relevant to their roles.
+- Share technical knowledge with colleagues.
+- Participate in code reviews.
+- Improve software quality and development processes.
+- Contribute to technical discussions and problem-solving activities.
+
+Managers may provide feedback and evaluate employee performance according to company procedures.
+
+## 9. Policy Exceptions
+
+Any exception to the policies described in this document must receive appropriate management approval.
+
+Employees should contact their direct manager or HR department when they require clarification or wish to request an exception.
+
+## 10. Policy Maintenance
+
+ABC Technology reserves the right to review, modify, or update company policies based on operational requirements and organizational changes.
+
+Employees will be informed of significant policy updates through official company communication channels.
+
+---
+
+## 11. Frequently Asked Questions (FAQ)
+
+**Q1: What are the company's working days?**
+
+A: Monday to Friday.
+
+**Q2: What time does the workday start?**
+
+A: Employees start work at 09:00.
+
+**Q3: What time does the workday end?**
+
+A: The standard working day ends at 18:00.
+
+**Q4: How many annual leave days do employees receive?**
+
+A: Employees receive 10 days of annual leave per year.
+
+**Q5: Can employees work remotely?**
+
+A: Yes. Employees can work remotely up to 2 days per week.
+
+**Q6: Can employees work remotely for 3 days per week?**
+
+A: The standard policy allows a maximum of 2 remote working days per week. Additional arrangements require management approval.
+
+**Q7: Which programming language is used for backend development?**
+
+A: Node.js is used as the backend runtime, and TypeScript is used for type-safe development.
+
+**Q8: Which database does the company use?**
+
+A: MySQL.
+
+**Q9: Does the company use container technology?**
+
+A: Yes. The company uses Docker for containerization and Kubernetes for container orchestration.
+
+**Q10: Who should employees contact about unclear HR policies?**
+
+A: Employees should contact the HR department or their direct manager.
+
+---
+
+**Document Notice:** This is a sample employee handbook for ABC Technology. Any policy details not explicitly stated in this document should be confirmed with the appropriate company department. Official employment agreements and applicable labor regulations take precedence.

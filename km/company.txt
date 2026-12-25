@@ -1,0 +1,18 @@
+Company Name: ABC Technology
+
+Working Hours:
+Monday to Friday
+09:00 - 18:00
+
+Annual Leave:
+Employees receive 10 days of annual leave per year.
+
+Remote Work:
+Employees can work remotely up to 2 days per week.
+
+Technology Stack:
+Node.js
+TypeScript
+MySQL
+Docker
+Kubernetes
