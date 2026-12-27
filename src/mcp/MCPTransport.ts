@@ -1,7 +1,7 @@
 
 import {
-  StreamableHTTPServerTransport,
-} from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+  NodeStreamableHTTPServerTransport
+} from "@modelcontextprotocol/node";
 
 import { createMcpServer } from "./MCPServer.js";
 import type { ToolRegistry } from "../core/ToolRegistry.js";
@@ -13,9 +13,9 @@ export class MCPTransport {
   async handle(req: T.Request, res: T.Response): Promise<void> {
     const server = createMcpServer(this.registry);
 
-    const transport = new StreamableHTTPServerTransport({
+    const transport = new  NodeStreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
-      enableJsonResponse: true,
+      // enableJsonResponse: true,
     });
 
     let cleaned = false;
@@ -31,15 +31,13 @@ export class MCPTransport {
       }
     };
 
-    // Only clean up when the underlying connection is actually closed.
     res.http.once("close", () => {
       void cleanup();
     });
 
     try {
-      await server.connect(transport);
 
-      console.log("[MCP] Request:", req.body?.method);
+      await server.connect(transport);
 
       await transport.handleRequest(
         req.http,
@@ -47,20 +45,13 @@ export class MCPTransport {
         req.body,
       );
 
+      return res.end();
+
     } catch (error) {
-      console.error("[MCP] Transport error:", error);
-
-      if (!res.http.headersSent && !res.http.writableEnded) {
-        res.http.writeHead(500, {
-          "Content-Type": "application/json",
-        });
-
-        res.http.end(JSON.stringify({
-          error: "MCP transport error",
-        }));
-      }
 
       await cleanup();
+
+      throw error;
     }
   }
 }
