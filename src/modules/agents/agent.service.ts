@@ -120,10 +120,13 @@ export class AgentService {
       message.trim() ||
       "Please analyze this uploaded file and summarize its contents.";
 
+    
     return [
       "The user uploaded a file. Use the appropriate tool to inspect it before answering:",
-      "- Use `analyze_media` for images or videos (visual analysis, scenes, charts, objects, or videos without text).",
-      "- Use `ocr_extract_text` for PDFs or scanned documents when exact text extraction is needed.",
+      "- Use `analyze_media` for videos (visual analysis, scenes, charts, objects, or videos without text).",
+      "- Use `ocr_extract_text` for PDFs, scanned documents, and images when exact text extraction is needed.",
+      "- If OCR results are unclear, incomplete, or unreadable, use `analyze_media` to visually inspect the original image.",
+      "- Never guess or fabricate unreadable content. Mark uncertain text as `[Unclear]`.",
       "",
       `File name: ${uploadedFile.name}`,
       `MIME type: ${uploadedFile.mimetype}`,
@@ -131,6 +134,7 @@ export class AgentService {
       "",
       `User request: ${userQuestion}`,
     ].join("\n");
+
   }
 
   private async getOrCreateConversation(
@@ -252,7 +256,7 @@ export class AgentService {
         "created_at"
       )
       .where("conversation_id", conversation.id)
-      .orderBy("id", "DESC")
+      .orderBy("id", "ASC")
       .limit(Math.min(Math.max(limit, 1), 100))
       .findMany();
 

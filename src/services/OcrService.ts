@@ -1,39 +1,17 @@
 import { createWorker, type Worker } from "tesseract.js";
 import sharp from "sharp";
 import fs from "fs";
-import os from "os";
 import path from "path";
-import { execFile } from "child_process";
-import { promisify } from "util";
 import { PDFParse } from "pdf-parse";
-import ffmpegPath from "ffmpeg-static";
-
-const execFileAsync = promisify(execFile);
 
 export type OcrLanguage = "tha+eng" | "tha" | "eng";
-export type OcrMediaType = "image" | "pdf" | "video";
-
-export interface VideoFrameSample {
-  timestampSec: number;
-  buffer: Buffer;
-}
-
-export interface VideoFrameAnalyzer {
-  describeVideoFrames(
-    frames: VideoFrameSample[],
-    ocrText?: string
-  ): Promise<string>;
-}
+export type OcrMediaType = "image" | "pdf";
 
 export interface OcrOptions {
   language?: OcrLanguage;
   preprocess?: boolean;
   maxPdfPages?: number;
-  videoFps?: number;
-  maxVideoFrames?: number;
-  maxVisionFrames?: number;
 }
-
 export interface OcrResult {
   text: string;
   language: OcrLanguage;
@@ -48,14 +26,9 @@ export interface OcrResult {
 
 export interface OcrServiceOptions {
   maxFileSize?: number;
-  maxVideoFileSize?: number;
   maxImagePixels?: number;
   defaultLanguage?: OcrLanguage;
   defaultMaxPdfPages?: number;
-  defaultVideoFps?: number;
-  defaultMaxVideoFrames?: number;
-  defaultMaxVisionFrames?: number;
-  videoAnalyzer?: VideoFrameAnalyzer;
 }
 
 export class OcrService {
@@ -66,30 +39,17 @@ export class OcrService {
   private closed = false;
 
   private readonly maxFileSize: number;
-  private readonly maxVideoFileSize: number;
   private readonly maxImagePixels: number;
   private readonly defaultLanguage: OcrLanguage;
   private readonly defaultMaxPdfPages: number;
-  private readonly defaultVideoFps: number;
-  private readonly defaultMaxVideoFrames: number;
-  private readonly defaultMaxVisionFrames: number;
-  private readonly videoAnalyzer?: VideoFrameAnalyzer;
 
   constructor(options: OcrServiceOptions = {}) {
-    this.maxFileSize = options.maxFileSize ?? 10 * 1024 * 1024; // 10MB
-    this.maxVideoFileSize = options.maxVideoFileSize ?? 100 * 1024 * 1024; // 100MB
+    this.maxFileSize = options.maxFileSize ?? 30 * 1024 * 1024; // 30MB
     this.maxImagePixels = options.maxImagePixels ?? 40_000_000;
     this.defaultLanguage = options.defaultLanguage ?? "tha+eng";
     this.defaultMaxPdfPages = options.defaultMaxPdfPages ?? 20;
-    this.defaultVideoFps = options.defaultVideoFps ?? 0.5; // 1 เฟรมทุก 2 วินาที
-    this.defaultMaxVideoFrames = options.defaultMaxVideoFrames ?? 30;
-    this.defaultMaxVisionFrames = options.defaultMaxVisionFrames ?? 8;
-    this.videoAnalyzer = options.videoAnalyzer!;
   }
 
-  /**
-   * ใช้งานหลัก: ส่งแค่ filePath ตัวระบบจะแยก Image / PDF / Video ให้เองอัตโนมัติ
-   */
   async extractText(
     filePath: string,
     options: OcrOptions = {}
@@ -97,11 +57,7 @@ export class OcrService {
     const language = options.language ?? this.defaultLanguage;
     const preprocess = options.preprocess ?? true;
     const maxPdfPages = options.maxPdfPages ?? this.defaultMaxPdfPages;
-    const videoFps = options.videoFps ?? this.defaultVideoFps;
-    const maxVideoFrames = options.maxVideoFrames ?? this.defaultMaxVideoFrames;
-    const maxVisionFrames =
-      options.maxVisionFrames ?? this.defaultMaxVisionFrames;
-
+ 
     return this.enqueue(async () => {
       const stat = await fs.promises.stat(filePath);
       if (!stat.isFile() || stat.size === 0) {
@@ -109,22 +65,6 @@ export class OcrService {
       }
 
       const mediaType = await this.detectMediaTypeFromFile(filePath);
-
-      if (mediaType === "video") {
-        if (stat.size > this.maxVideoFileSize) {
-          throw new Error(
-            `Video exceeds maximum size of ${this.maxVideoFileSize} bytes`
-          );
-        }
-        return this.recognizeVideoFile(
-          filePath,
-          language,
-          preprocess,
-          videoFps,
-          maxVideoFrames,
-          maxVisionFrames
-        );
-      }
 
       if (stat.size > this.maxFileSize) {
         throw new Error(
@@ -142,9 +82,6 @@ export class OcrService {
     });
   }
 
-  /**
-   * อ่านเฉพาะ 16 ไบต์แรกของไฟล์เพื่อระบุชนิดไฟล์ (รองรับไฟล์ที่ไม่มีนามสกุลและไม่กิน RAM)
-   */
   private async detectMediaTypeFromFile(filePath: string): Promise<OcrMediaType> {
     const handle = await fs.promises.open(filePath, "r");
     const header = Buffer.alloc(16);
@@ -159,33 +96,9 @@ export class OcrService {
       return "pdf";
     }
 
-    // MP4 / MOV: "ftyp" at offset 4
-    if (header.subarray(4, 8).toString("ascii") === "ftyp") {
-      return "video";
-    }
-
-    // MKV / WebM: EBML header (1A 45 DF A3)
-    if (
-      header[0] === 0x1a &&
-      header[1] === 0x45 &&
-      header[2] === 0xdf &&
-      header[3] === 0xa3
-    ) {
-      return "video";
-    }
-
-    // AVI: "RIFF....AVI "
-    if (
-      header.subarray(0, 4).toString("ascii") === "RIFF" &&
-      header.subarray(8, 12).toString("ascii") === "AVI "
-    ) {
-      return "video";
-    }
-
-    // Fallback จากนามสกุลไฟล์
+    // Fallback
     const ext = path.extname(filePath).toLowerCase();
     if (ext === ".pdf") return "pdf";
-    if ([".mp4", ".mov", ".mkv", ".avi", ".webm"].includes(ext)) return "video";
 
     return "image";
   }
@@ -345,92 +258,6 @@ export class OcrService {
       };
     } finally {
       await parser.destroy();
-    }
-  }
-
-  /**
-   * เลือก index ของเฟรมแบบกระจายเท่าๆ กันตลอดความยาววิดีโอ
-   */
-  private pickSampleIndices(total: number, maxSamples: number): number[] {
-    if (total <= maxSamples) {
-      return Array.from({ length: total }, (_, i) => i);
-    }
-
-    const indices = new Set<number>();
-    const step = (total - 1) / (maxSamples - 1);
-    for (let i = 0; i < maxSamples; i++) {
-      indices.add(Math.round(i * step));
-    }
-    return Array.from(indices).sort((a, b) => a - b);
-  }
-
-  private async recognizeVideoFile(
-    filePath: string,
-    language: OcrLanguage,
-    preprocess: boolean,
-    fps: number,
-    maxFrames: number,
-    maxVisionFrames: number
-  ): Promise<OcrResult> {
-    if (!ffmpegPath) {
-      throw new Error("FFmpeg binary not found. Please install ffmpeg-static.");
-    }
-
-    const tempDir = await fs.promises.mkdtemp(
-      path.join(os.tmpdir(), "ocr-video-")
-    );
-
-    try {
-      const outputPattern = path.join(tempDir, "frame-%04d.png");
-
-      await execFileAsync(ffmpegPath, [
-        "-i",
-        filePath,
-        "-vf",
-        `fps=${fps}`,
-        "-frames:v",
-        String(maxFrames),
-        outputPattern,
-      ]);
-
-      const frameFiles = (await fs.promises.readdir(tempDir))
-        .filter((f) => f.endsWith(".png"))
-        .sort();
-
-      const frameTexts: string[] = [];
-      let lastText = "";
-
-      for (let i = 0; i < frameFiles.length; i++) {
-        const frameFile = frameFiles[i];
-        if (!frameFile) continue;
-
-        const frameBuffer = await fs.promises.readFile(
-          path.join(tempDir, frameFile)
-        );
-
-        const result = await this.recognizeImageBuffer(
-          frameBuffer,
-          language,
-          preprocess
-        );
-
-        if (result.text && result.text !== lastText) {
-          const timestampSec = Math.round(i / fps);
-          frameTexts.push(`[${timestampSec}s]\n${result.text}`);
-          lastText = result.text;
-        }
-      }
-
-      const ocrText = frameTexts.join("\n\n").trim();
-
-      return {
-        text: ocrText,
-        language,
-        mediaType: "video",
-        pagesOrFramesProcessed: frameFiles.length,
-      };
-    } finally {
-      await fs.promises.rm(tempDir, { recursive: true, force: true });
     }
   }
 
