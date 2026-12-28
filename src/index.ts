@@ -23,6 +23,7 @@ import {
 
 import { errorHandler } from "./common/middlewares/error.middleware"
 import { MCPTransport } from "./mcp/MCPTransport";
+import { bearerAuthMCP } from "./common/middlewares/mcp.middleware";
 
 const km = new KnowledgeService(path.resolve(env.KM_DIRECTORY));
 const db = new DatabaseService();
@@ -83,14 +84,26 @@ const app = new Spear({
   return ctx.res.redirect(302,'/chat')
 })
 .get("/chat", requireAuthPage, async (ctx) => {
-  const html = await fs.promises.readFile(path.join(path.resolve(), 'public', 'agent-chat.html'), 'utf-8');
+  const html = await fs.promises.readFile(
+    path.join(
+      path.resolve(), 
+      'public/agent-chat.html'
+    ), 
+    'utf-8'
+  );
   return ctx.res.html(html);
 })
 .get("/login", async (ctx) => {
   if (getAuthenticatedUser(ctx.req)) {
     return ctx.res.redirect(302,"/chat");
   }
-  const html = await fs.promises.readFile(path.join(path.resolve(), 'public', 'login.html'), 'utf-8');
+  const html = await fs.promises.readFile(
+    path.join(
+      path.resolve(), 
+      'public/login.html'
+    ), 
+    'utf-8'
+  );
   return ctx.res.html(html);
 })
 .get("/download/:id", async ({ res , params}, next) => {
@@ -124,7 +137,7 @@ const app = new Spear({
     next(error);
   }
 })
-.all("/mcp", async ({ req , res } , next) => {
+.post("/mcp", bearerAuthMCP, async ({ req , res } , next) => {
   try { 
      console.log("[MCP REQUEST]", {
       method: req.method,
