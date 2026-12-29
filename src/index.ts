@@ -24,6 +24,7 @@ import {
 import { errorHandler } from "./common/middlewares/error.middleware"
 import { MCPTransport } from "./mcp/MCPTransport";
 import { bearerAuthMCP } from "./common/middlewares/mcp.middleware";
+import { PdfExportService } from "./services/PdfExportService";
 
 const km = new KnowledgeService(path.resolve(env.KM_DIRECTORY));
 const db = new DatabaseService();
@@ -32,10 +33,11 @@ const http = new HttpService([
     "jsonplaceholder.typicode.com",
     "generativelanguage.googleapis.com"
   ],
-  15000)
-const excel = new ExcelExportService()
-const ocr = new OcrService()
-const media = new MediaAnalysisService()
+  15000);
+const excel = new ExcelExportService();
+const pdf   = new PdfExportService();
+const ocr = new OcrService();
+const media = new MediaAnalysisService();
 const imageGen = new ImageGenerationService();
 
 const registry = new ToolRegistry(
@@ -43,6 +45,7 @@ const registry = new ToolRegistry(
   db,
   http,
   excel,
+  pdf,
   ocr,
   media,
   imageGen
@@ -106,9 +109,8 @@ const app = new Spear({
   );
   return ctx.res.html(html);
 })
-.get("/download/:id", async ({ res , params}, next) => {
+.get("/download/:id", async ({ res, params }, next) => {
   try {
-
     const { id } = params;
 
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
@@ -117,10 +119,12 @@ const app = new Spear({
       });
     }
 
-    const files = await fs.promises.readdir(path.resolve("storage/exports"));
-    const filename = files.find(file =>
-      file.endsWith(`_${id}.xlsx`)
-    );
+    const exportsDir = path.resolve("storage/exports");
+    const files = await fs.promises.readdir(exportsDir);
+
+    const filename = files.find(file => {
+      return file.includes(`_${id}`);
+    });
 
     if (!filename) {
       return res.status(404).json({
@@ -128,15 +132,22 @@ const app = new Spear({
       });
     }
 
-    const filePath = path.join(path.resolve("storage/exports"), filename);
+    const filePath = path.join(exportsDir, filename);
+
+    if (!filePath.startsWith(exportsDir)) {
+      return res.status(403).json({
+        error: "Access denied"
+      });
+    }
 
     await fs.promises.access(filePath);
 
     return res.serveMedia(filePath);
-  } catch (error:any) {
+  } catch (error: any) {
     next(error);
   }
 })
+
 .post("/mcp", bearerAuthMCP, async ({ req , res } , next) => {
   try { 
      console.log("[MCP REQUEST]", {

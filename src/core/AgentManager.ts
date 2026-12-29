@@ -25,6 +25,7 @@ export class AgentManager {
           "analyze_media",
           "ocr_extract_text",
           "export_excel",
+          "export_pdf",
           "http_request",
           "generate_image",
         ],

@@ -7,6 +7,7 @@ import type { ExcelExportService } from "../services/ExcelExportService";
 import type { OcrService } from "../services/OcrService";
 import type { MediaAnalysisService } from "../services/MediaAnalysisService";
 import type { ImageGenerationService } from "../services/ImageGenerationService";
+import type { PdfExportService } from "../services/PdfExportService";
 
 export interface ToolDefinition<
   TSchema extends z.ZodObject<any> = z.ZodObject<any>
@@ -27,6 +28,7 @@ export class ToolRegistry {
     private readonly db: DatabaseService,
     private readonly http: HttpService,
     private readonly exportService: ExcelExportService,
+    private readonly pdfExportService : PdfExportService,
     private readonly ocr : OcrService,
     private readonly media: MediaAnalysisService,
     private readonly imageGen : ImageGenerationService
@@ -221,6 +223,60 @@ export class ToolRegistry {
           columns
         });
       }
+    });
+
+        this.register({
+        name: "export_pdf",
+        description: `
+            Export content and JSON records to a PDF (.pdf) file.
+
+            Rules:
+            - Generate a PDF file from the provided content.
+            - Use the provided filename.
+            - Use the provided title and subtitle when available.
+            - Export data as a table when data is provided.
+            - Use custom columns when provided.
+            - Automatically generate columns from data when columns are omitted.
+            - Support A4, A3 and LETTER page sizes.
+            - Support portrait and landscape orientation.
+            - Never fabricate or modify source data.
+            - Only allow exporting files to the configured export directory.
+            - Return the generated filename and download URL.
+        `,
+        inputSchema: z.object({
+            filename: z.string().min(1).max(255),
+
+            title: z.string().optional(),
+            subtitle: z.string().optional(),
+            content: z.string().optional(),
+
+            data: z.array(
+                z.record(z.string(), z.unknown())
+            ).optional(),
+
+            columns: z.array(
+                z.object({
+                    header: z.string(),
+                    key: z.string(),
+                    width: z.number().positive().optional()
+                })
+            ).optional(),
+
+            pageSize: z.enum([
+                "A4",
+                "A3",
+                "LETTER"
+            ]).default("A4"),
+
+            orientation: z.enum([
+                "portrait",
+                "landscape"
+            ]).default("portrait")
+        }),
+
+        execute: async (options) => {
+            return this.pdfExportService.exportPdf(options);
+        }
     });
 
     this.register({
