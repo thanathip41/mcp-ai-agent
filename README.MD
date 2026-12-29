@@ -1,17 +1,20 @@
 # AI Agent Chat Application
 
-An AI-powered chat application integrated with **Model Context Protocol (MCP)** tools, allowing the AI agent to interact with external capabilities, retrieve knowledge, query databases, and analyze images.
+An AI-powered chat application integrated with **Model Context Protocol (MCP)** tools, allowing the AI agent to interact with external capabilities, retrieve knowledge, query databases, and process various types of files.
 
 ## Features
 
 - **AI Chat** – Chat with an AI assistant using OpenAI-compatible APIs.
 - **MCP Integration** – Allows the AI agent to discover and use available MCP tools.
-- **OCR** – Extract text from images and documents.
-- **Knowledge Management (KM)** – Search, retrieve, and read internal knowledge documents.
-- **Database Access** – Read and query database information through MCP tools.
-- **Image Analysis** – Analyze uploaded images and understand their visual content.
+- **Database Assistant** – Query databases, inspect tables, and analyze database information.
+- **Knowledge Assistant** – Search, retrieve, and read internal knowledge documents.
+- **OCR Assistant** – Extract text from images and documents using Optical Character Recognition.
+- **HTTP Assistant** – Make HTTP requests to external APIs and web services.
+- **Media Analysis Assistant** – Analyze uploaded images and other supported media files.
+- **Excel Assistant** – Generate and export Excel spreadsheets.
+- **PDF Assistant** – Generate and process PDF documents.
 - **Tool Calling** – The AI agent can automatically select and execute relevant tools based on user requests.
-- **Configurable Agent** – Control the maximum number of tool iterations.
+- **Configurable Agent** – Control the maximum number of tool execution iterations.
 
 ## Getting Started
 
@@ -42,10 +45,11 @@ MCP_BEARER_TOKEN=replace-with-a-different-long-random-token
 # Prompt Configuration
 PROMPT_LANGUAGE=en
 
-# AI Provider (OpenAI-compatible API)
-AI_BASE_URL=
-AI_MODEL=
-AI_API_KEY=
+# AI Provider (Google Gemini - Free)
+# Get your free API key at: https://aistudio.google.com
+AI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+AI_MODEL=gemini-3.5-flash
+AI_API_KEY=your-google-ai-api-key
 
 # Agent Configuration
 AGENT_MAX_TOOL_ITERATIONS=6
