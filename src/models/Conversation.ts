@@ -10,6 +10,11 @@ import User from './User';
 
 class Conversation extends Model {
 
+  protected boot () {
+    this.useUUID();
+    this.useTimestamp();
+  }
+
   @Column(() => Blueprint.int().primary().autoIncrement()) 
   public id !: number; 
 
@@ -33,7 +38,6 @@ class Conversation extends Model {
 
   @BelongsTo({ name: 'user', model: () => User }) 
   public user !: User; 
-
 }
 
 export { Conversation }

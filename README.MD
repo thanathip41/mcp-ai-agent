@@ -120,7 +120,7 @@ Try the following prompts to test its capabilities:
 | `AI_BASE_URL` | - | AI API endpoint |
 | `AI_MODEL` | - | AI model name |
 | `AI_API_KEY` | - | AI API key |
-| `AGENT_MAX_TOOL_ITERATIONS` | `6` | Maximum tool execution iterations |
+| `AGENT_MAX_TOOL_ITERATIONS` | `10` | Maximum tool execution iterations |
 | `KM_DIRECTORY` | `km` | Knowledge base directory |
 | `DB_DRIVER` | `sqlite` | Database driver |
 | `DB_DATABASE` | `sqlite.db` | Database file or name |

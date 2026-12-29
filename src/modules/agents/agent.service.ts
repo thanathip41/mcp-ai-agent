@@ -101,7 +101,11 @@ export class AgentService {
         toolCalls: result.toolCalls ?? [],
         usage: result.usage ?? {},
       };
-    } finally {
+    } catch (err) {
+        throw err;
+    } 
+    
+    finally {
       if (uploadedFile) {
         await uploadedFile.remove();
       }
@@ -222,7 +226,7 @@ export class AgentService {
 
   async getConversations(userId: number, limit = 20) {
     const items = await new Conversation()
-      .select("id", "uuid", "title", "created_at", "updated_at")
+      .select("id", "uuid", "title")
       .where("user_id", userId)
       .orderBy("updated_at", "DESC")
       .limit(Math.min(Math.max(limit, 1), 50))
@@ -252,8 +256,7 @@ export class AgentService {
         "role",
         "content",
         "tool_calls",
-        "token_usage",
-        "created_at"
+        "token_usage"
       )
       .where("conversation_id", conversation.id)
       .orderBy("id", "ASC")
@@ -268,7 +271,6 @@ export class AgentService {
         content: row.content,
         toolCalls: row.tool_calls,
         usage: row.token_usage,
-        createdAt: row.created_at,
       })),
     };
   }

@@ -191,10 +191,12 @@ const users = [
 ]
 
 class User extends Model {
-
-
+  
   protected boot () {
     
+    this.useUUID();
+    this.useTimestamp();
+
     const dbUsers = users.map((user) => ({
       ...user,
       medical_conditions: JSON.stringify(user.medical_conditions),

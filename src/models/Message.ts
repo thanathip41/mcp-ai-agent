@@ -9,8 +9,16 @@ import { Conversation } from './Conversation';
 
 class Message extends Model {
 
+  protected boot () {
+    this.useUUID();
+    this.useTimestamp();
+  }
+
   @Column(() => Blueprint.int().primary().autoIncrement()) 
   public id !: number; 
+
+  @Column(() => Blueprint.char(36).notNull().unique()) 
+  public uuid !: string; 
 
   @Column(() => Blueprint.int().unsigned().notNull().foreign({ on : () => Conversation })) 
   public conversation_id !: number; 
