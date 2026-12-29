@@ -23,7 +23,7 @@
     "openai": "5.23.2",
     "pdf-parse": "2.4.5",
     "pdf-to-img": "7.0.2",
-    "pdfjs-dist": "6.5.438",
+    "pdfkit": "^0.21.0",
     "sharp": "0.35.6",
     "tesseract.js": "7.0.0",
     "tspace-mysql": "1.9.6-beta.2",
@@ -33,6 +33,7 @@
   "devDependencies": {
     "@types/better-sqlite3": "9.6.0",
     "@types/node": "16.18.126",
+    "@types/pdfkit": "^0.17.7",
     "ts-node": "10.9.2",
     "tsx": "4.19.4",
     "typescript": "5.6.2"
