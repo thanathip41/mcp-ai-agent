@@ -31,8 +31,8 @@ export class HttpService {
   private readonly maxRedirects = 3;
 
   constructor(
-    private readonly allowedHosts: string[],
-    private readonly timeoutMs = 15000
+    private readonly allowedHosts: string[] = ['*'],
+    private readonly timeoutMs = 1000 * 30
   ) {
     if (!Number.isInteger(timeoutMs) || timeoutMs < 1) {
       throw new Error("Invalid HTTP timeout");
@@ -186,8 +186,7 @@ export class HttpService {
     const url = new URL(input);
     const hostname = url.hostname.toLowerCase().replace(/\.$/, "");
 
-    // Exact domain matching. No arbitrary subdomains.
-    const allowed = this.allowedHosts.some(
+    const allowed = this.allowedHosts.includes("*") || this.allowedHosts.some(
       host => host.toLowerCase().replace(/\.$/, "") === hostname
     );
 

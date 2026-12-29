@@ -15,6 +15,7 @@ import { ExcelExportService } from "./services/ExcelExportService";
 import { OcrService } from "./services/OcrService";
 import { MediaAnalysisService } from "./services/MediaAnalysisService";
 import { ImageGenerationService } from "./services/ImageGenerationService";
+import { PdfExportService } from "./services/PdfExportService";
 
 import {
   getAuthenticatedUser,
@@ -24,16 +25,11 @@ import {
 import { errorHandler } from "./common/middlewares/error.middleware"
 import { MCPTransport } from "./mcp/MCPTransport";
 import { bearerAuthMCP } from "./common/middlewares/mcp.middleware";
-import { PdfExportService } from "./services/PdfExportService";
+
 
 const km = new KnowledgeService(path.resolve(env.KM_DIRECTORY));
 const db = new DatabaseService();
-const http = new HttpService([
-    "api.github.com",
-    "jsonplaceholder.typicode.com",
-    "generativelanguage.googleapis.com"
-  ],
-  15000);
+const http = new HttpService(['*'],30000);
 const excel = new ExcelExportService();
 const pdf   = new PdfExportService();
 const ocr = new OcrService();
