@@ -2844,29 +2844,36 @@ async function sendMessage(message, file = null, editMessageId = null) {
 
 function showWelcome() {
   messagesEl.innerHTML = `
-    <div class="welcome" id="welcome">
-      <div class="welcome-logo" aria-hidden="true">${ASSISTANT_SVG}</div>
-      <h1>How can I help you today?</h1>
-      <div class="suggestions">
-        <button type="button" class="suggestion" data-prompt="Show all brands in the system">
-          <strong>Explore Brands</strong>
-          <small>View all available brands</small>
-        </button>
-        <button type="button" class="suggestion" data-prompt="List all database tables">
-          <strong>Database Schema</strong>
-          <small>List all tables in the database</small>
-        </button>
-        <button type="button" class="suggestion" data-prompt="Describe the users table structure">
-          <strong>Inspect Table</strong>
-          <small>Check columns and structure</small>
-        </button>
-        <button type="button" class="suggestion" data-prompt="Summarize system data and insights">
-          <strong>System Summary</strong>
-          <small>Analyze key system metrics</small>
-        </button>
-      </div>
+  <div class="welcome" id="welcome">
+    <div class="welcome-logo" aria-hidden="true">${ASSISTANT_SVG}</div>
+    <h1>How can I help you today?</h1>
+    <div class="suggestions">
+      <button type="button" class="suggestion" data-prompt="Generate a PDF document with a summary of the information provided">
+        <strong>Generate PDF</strong>
+        <small>Create and export PDF documents</small>
+      </button>
+
+     <button
+        type="button"
+        class="suggestion"
+        data-prompt="Make an HTTP GET request to https://jsonplaceholder.typicode.com/posts?_limit=5. Display all 5 posts in a Markdown table with columns ID, User ID, Title, and Body. Then export the complete API response to an Excel (.xlsx) file and provide the file for download."
+      >
+        <strong>HTTP Request</strong>
+        <small>Fetch API data, display tables and export Excel</small>
+      </button>
+
+      <button type="button" class="suggestion" data-prompt="List ALL database tables and describe the complete structure of EVERY table, including columns, data types, primary keys, indexes, and foreign keys. Display everything in Markdown tables without skipping any tables or columns.">
+        <strong>Explore Database</strong>
+        <small>Explore all tables and their complete schemas</small>
+      </button>
+
+      <button type="button" class="suggestion" data-prompt="Show available knowledge base documents and summarize their contents">
+        <strong>Explore Knowledge</strong>
+        <small>Search and explore knowledge base (KM)</small>
+      </button>
     </div>
-  `;
+  </div>
+`;
 
 
   messagesEl.querySelectorAll(".suggestion").forEach(button => {

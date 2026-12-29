@@ -10,7 +10,7 @@ const FORBIDDEN_SQL =
 export class DatabaseService {
 
   async listTables(): Promise<string[]> {
-    const rows = await new DB().getTables()
+    const rows = await new DB().dd().getTables()
 
     const existing = new Set(
       rows.map(row => row)
@@ -22,9 +22,9 @@ export class DatabaseService {
   async describeTable(table: string): Promise<unknown> {
     const normalized = this.getAllowedTable(table);
 
-    const [columns] = await new DB(table).getColumns()
+    const columns = await new DB().dd().table(normalized).getColumns()
 
-    const [indexes] = await new DB(table).getIndexes()
+    const indexes = await new DB().dd().table(normalized).getIndexes()
 
     return {
       table: normalized,
@@ -53,7 +53,7 @@ export class DatabaseService {
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     try {
-      const queryPromise = new DB().query(limited);
+      const queryPromise = new DB().dd().query(limited);
 
       const timeoutPromise = new Promise<never>((_, reject) => {
         timer = setTimeout(() => {
