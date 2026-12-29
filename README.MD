@@ -48,7 +48,7 @@ PROMPT_LANGUAGE=en
 # AI Provider (Google Gemini - Free)
 # Get your free API key at: https://aistudio.google.com
 AI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
-AI_MODEL=gemini-3.5-flash
+AI_MODEL=gemini-3.5-flash-lite
 AI_API_KEY=your-google-ai-api-key
 
 # Agent Configuration
